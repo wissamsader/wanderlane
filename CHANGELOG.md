@@ -1,5 +1,59 @@
 # Changelog
 
+## 2026-11-23
+Weekly guide: excluding Damascus (kept minimal by design) and Chiang Mai
+(still no `research/city-chiangmai.md` in this checkout, so any new Chiang
+Mai article would mean inventing facts — excluded from the count entirely,
+same as every prior run), Vietnam is now the sole city with the fewest
+published articles (6) — last week's run brought Palermo to 7, so
+Barcelona, Beirut, Berlin and Palermo are all at 7 now. Per the type
+ladder (where-to-stay → best-things-to-do → itinerary → best-time-to-visit
+→ getting-around → on-a-budget → day-trips-from), Vietnam has a–e and no
+on-a-budget (f) or day-trips-from (g) guide yet, so f) on-a-budget is next.
+
+Added `content/vietnam-auto3.py` (`vietnam-auto.py` and `vietnam-auto2.py`
+were already taken) — **Da Nang & Hoi An on a Budget: What It Actually
+Costs** (`/vietnam/da-nang-hoi-an-on-a-budget/`) — built only from facts
+in `research/city-vietnam.md` and the hotel bands already published in
+`content/vietnam.py`/`vietnam-more.py`'s where-to-stay guide (Kon-Tiki
+Hostel $6–15, Nhà Bơ Homestay $15–30, Furama Resort Danang $90–160,
+Anantara Hoi An Resort $120–200, InterContinental Danang Sun Peninsula
+$300+): Section B3's transfer figures (Grab ~300,000–400,000 VND,
+taxi ~200,000–500,000 VND, shared shuttle ~130,000 VND/person — all
+flagged as a 2023–2024-dated ballpark, not a live fare check), Section B6's
+scooter rental (~80,000–150,000 VND/day) and Hoi An bicycle rental
+(~20,000 VND/day), and Section B4's tailoring price ($49–150+). Left
+honest rather than invented: per-dish food prices, and ticket/tour prices
+for the Japanese Covered Bridge, Ba Na Hills, My Son Sanctuary and the
+Cẩm Thanh basket boat tour — none of those have a confirmed number in the
+research brief, so the article says so explicitly instead of guessing,
+same pattern as every prior on-a-budget guide in this network. No new
+affiliate program is introduced (agoda, booking, hostelworld, airalo,
+safetywing — all already used elsewhere in Vietnam's content).
+
+Note on this run: same known BIZ_REPOS issue as every prior run (this
+sandbox has no `~/CLAUDE-DEEPSEEK/business website github` checkout, so a
+plain `python3 build.py` makes every featured-business photo on every
+existing page fall back to a placeholder, and recomputes guide counts
+from whatever's in `content/*.py` today). `build.py` was run and
+confirmed clean (42 articles, one more than before, 0 errors), then every
+file it touched *except* the new article's own output directory
+(`docs/vietnam/da-nang-hoi-an-on-a-budget/`, which has no eats-photo
+dependency — it uses only `stays`/`compare`/`ul` blocks) was reverted to
+its committed state. `docs/vietnam/index.html` (guide count 7→8, plus a
+new "Go deeper" card) and `docs/sitemap.xml` (new URL) were hand-patched
+instead. The new card's thumbnail was derived by loading `build.py` as a
+module and calling its real `thumb_pool("vietnam")`/`guide_thumb()`
+functions directly, with `eat_photo()` monkey-patched to return the
+already-committed `docs/assets/eats/vietnam-*.jpg` paths instead of `None`
+(simulating `BIZ_REPOS` being present) — this reproduced the exact
+algorithm rather than a guess, and gave `vietnam-banh-xeo-ba-duong.jpg`
+for the new card at index 6. Every other existing page in `docs/` is
+untouched. Whoever runs `build.py` next from a machine with `BIZ_REPOS`
+present should do a full rebuild to reconcile any drift.
+
+PIN NEEDED: pin-vietnam-budget.png -> /vietnam/da-nang-hoi-an-on-a-budget/ (Vietnam)
+
 ## 2026-11-16
 Weekly guide: excluding Damascus (kept minimal by design) and Chiang Mai
 (still no `research/city-chiangmai.md` in this checkout, so any new Chiang
