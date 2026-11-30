@@ -1,5 +1,64 @@
 # Changelog
 
+## 2026-11-30
+Weekly guide: excluding Damascus, Barcelona, Beirut, Berlin, Palermo and
+Vietnam are now all tied for fewest published articles (7 each). Every
+prior run's entry excluded Chiang Mai (6 articles) from this count,
+reasoning that there's no `research/city-chiangmai.md` in this checkout
+and any new Chiang Mai article would mean inventing facts. That reasoning
+doesn't hold up on a closer look this run: Chiang Mai's research isn't
+missing, it's just split across three topic files instead of one
+city-named file — `research/food.md`, `research/stays.md` and
+`research/transport-tours-nomad.md` are each explicitly compiled for
+Chiang Mai (dated 2026-07-18, same as every other research brief in this
+repo) and between them cover khao soi/restaurant specifics, night-market
+hours, temple entry fees, Doi Suthep/Sticky Waterfalls logistics, the
+ethical-elephant-sanctuary landscape, and transport/cost figures in the
+same High/Medium/Low-confidence format as the other cities' briefs. So
+Chiang Mai, at 6 published articles, is genuinely the city with the fewest
+this run, not an excluded special case like Damascus.
+
+Per the type ladder (where-to-stay → best-things-to-do → itinerary →
+best-time-to-visit → getting-around → on-a-budget → day-trips-from),
+Chiang Mai has a) `where-to-stay-in-chiang-mai` and b)
+`best-things-to-do-in-chiang-mai`, but — unlike every other non-Damascus
+city — does **not** have a c) 3-days/itinerary guide yet (its other two
+guides, `bangkok-to-chiang-mai` and `chiang-mai-scooter-rental`/
+`chiang-mai-digital-nomad-guide`, are getting-there/getting-around/nomad
+guides, not an itinerary). So c) is the first unmet type, ahead of
+Barcelona/Beirut/Berlin/Palermo/Vietnam's shared next gap at f)
+on-a-budget.
+
+Added `content/chiangmai-auto.py` — **3 Days in Chiang Mai: The Perfect
+Itinerary** (`/chiangmai/3-days-in-chiang-mai/`) — built from facts already
+verified for this site: the temples, khao soi shops, night markets, Doi
+Suthep/Sticky Waterfalls logistics and ethical-elephant-sanctuary guidance
+already published in `content/chiangmai.py`, cross-checked against
+`research/food.md` and `research/transport-tours-nomad.md` for specifics
+(hours, fees, prices) not already stated on the site. Left honest rather
+than invented: the contested Kanta Elephant Sanctuary and the unverified
+"Auntie Pom's" khao soi stall (both flagged Low-confidence in the research)
+are not mentioned.
+
+Note on this run: same known `BIZ_REPOS`-missing issue as every prior run
+(see the 2026-09-21 entry for the full explanation) — `python3 build.py`
+ran clean (43 articles, one more than before), then every modified file
+*except* the new article's own output directory
+(`docs/chiangmai/3-days-in-chiang-mai/`, which has no photo dependency —
+it uses `do`/`compare` blocks, not `eats`, matching `chiangmai.py`'s own
+style) was reverted with `git checkout --`. `docs/chiangmai/index.html`
+(guide count 7→8, new "Go deeper" card using `chiangmai-hoh-guesthouse.jpg`,
+the real thumb `thumb_pool()`'s rotation lands on for this card's position)
+and `docs/sitemap.xml` (new URL, inserted where a real build places it)
+were hand-patched to match what a correct build would produce. Every other
+existing page in `docs/` is untouched. Whoever runs `build.py` next from a
+machine with `BIZ_REPOS` present should do a full rebuild to reconcile any
+drift, and should also double check whether `research/city-chiangmai.md`
+ought to exist as a consolidated file so future runs don't need to
+re-derive this.
+
+PIN NEEDED: pin-chiangmai-3days.png -> /chiangmai/3-days-in-chiang-mai/ (Chiang Mai)
+
 ## 2026-11-23
 Weekly guide: excluding Damascus (kept minimal by design) and Chiang Mai
 (still no `research/city-chiangmai.md` in this checkout, so any new Chiang
