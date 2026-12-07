@@ -1,5 +1,58 @@
 # Changelog
 
+## 2026-12-07
+Weekly guide: excluding Damascus, every other city (Barcelona, Beirut,
+Berlin, Chiang Mai, Palermo, Vietnam) is tied for fewest published articles
+at 7 each. Walking the type ladder (where-to-stay → best-things-to-do →
+itinerary → best-time-to-visit → getting-around → on-a-budget →
+day-trips-from) for each tied city: Barcelona, Beirut, Berlin, Palermo and
+Vietnam all already have a–f and are only missing g) day-trips-from-*.
+Chiang Mai is the outlier — thanks to last week's itinerary addition it now
+has a–c, but still has no d) best-time-to-visit-chiang-mai, which is an
+earlier, more fundamental gap than any other tied city's. Per the ladder's
+own framing ("a-c are already done for most cities... keep walking to
+d-g"), an earlier unmet rung takes priority over a later bonus rung when
+article counts are tied, so Chiang Mai is this week's pick.
+
+Added `content/chiangmai-auto2.py` — **Best Time to Visit Chiang Mai**
+(`/chiangmai/best-time-to-visit-chiang-mai/`). Chiang Mai has no single
+`research/city-chiangmai.md` in this checkout, but — per the 2026-11-30
+entry's own finding — its research is split across topic files instead:
+`research/stays.md` (Section 6, "Practical booking tips", explicitly
+Chiang Mai) and `research/transport-tours-nomad.md` (4.8, "Burning
+season"), both dated 2026-07-18, the same research pass as every other
+city brief. Those two sections hold real, specific facts chiangmai.py's
+existing intro/FAQ only gestures at: 2026 Yi Peng & Loy Krathong dates
+(November 24–25, landing on the same weekend this year), the Songkran 2026
+dates (April 13–15) and where the water fights center, specific AQI/PM2.5
+figures for burning season (AQI 150–300+, PM2.5 averaging ~100 µg/m³ in
+recent years, April 2025's "Very Unhealthy"/"Hazardous" weeks), the
+regional-burning-plus-cross-border-smoke cause, concrete health precautions
+(IQAir, N95 masks, air purifiers), and the September–October Ping River
+flood risk for riverside stays, including 30–50% low-season price drops
+with September typically cheapest. All of it written straight from those
+two research sections — nothing invented, no prices or dates beyond what's
+there.
+
+Verified with `python3 build.py` — reports 44 articles (one more than last
+week's 43), and the new page builds clean.
+
+Note on this run, same caveat as 2026-11-16's Beirut entry: this sandbox
+has no `BIZ_REPOS` local photo source, so a full rebuild here drops real
+business/thumb photos to placeholders across every existing page, not just
+Chiang Mai's. To avoid shipping that regression, `docs/` was not bulk
+rebuilt. Only the new article's own output directory was kept from the
+build; `docs/chiangmai/index.html` (guide count 8→9, a new "Go deeper"
+card using the `/assets/heroes/chiangmai.jpg` fallback since no real thumb
+is reachable here), `docs/index.html` (home page's Chiang Mai guide count,
+also 8→9) and `docs/sitemap.xml` (new URL) were hand-patched to match what
+a correct build would produce, preserving every existing page's real
+photos untouched. Whoever next runs `build.py` from a machine with
+`BIZ_REPOS` present should do a full rebuild to pick up the new page's
+real thumbnail and reconcile any other drift.
+
+PIN NEEDED: pin-chiangmai-best-time.png -> /chiangmai/best-time-to-visit-chiang-mai/ (Chiang Mai)
+
 ## 2026-11-30
 Weekly guide: excluding Damascus, Barcelona, Beirut, Berlin, Palermo and
 Vietnam are now all tied for fewest published articles (7 each). Every
