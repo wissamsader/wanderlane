@@ -1,5 +1,48 @@
 # Changelog
 
+## 2026-12-14
+Weekly guide: excluding Damascus, Barcelona, Beirut, Berlin, Palermo and
+Vietnam are tied for fewest published articles (7 each); Chiang Mai is
+ahead at 8 after last week's addition. Walking the type ladder
+(where-to-stay → best-things-to-do → itinerary → best-time-to-visit →
+getting-around → on-a-budget → day-trips-from) against each tied city: all
+five already have a–f and are only missing g) day-trips-from-*. Picked
+Barcelona (first alphabetically among the tied cities).
+
+Added `content/barcelona-auto4.py` — **The Best Day Trips from Barcelona**
+(`/barcelona/day-trips-from-barcelona/`) — built only from facts in
+`research/city-barcelona.md` §B3 item 9 (Montserrat: ~1hr out by train plus
+rack railway or cable car, the Black Madonna "La Moreneta," the boys'
+choir, Sant Jeroni's 1,236m summit — High confidence; Costa Brava as a
+GetYourGuide day-trip product — Medium confidence) plus Section A's own
+note that Sitges is a real coastal town ~35km SW of Barcelona. The Girona /
+Tossa de Mar naming and exact Montserrat phrasing reuse what
+`best-things-to-do-in-barcelona` and `3-days-in-barcelona` already
+established from the same brief, for consistency. The brief has no
+verified train time or fare for Sitges, and no independent-travel schedule
+for Girona/Tossa de Mar beyond "a couple of hours" — rather than invent
+either, the new guide says so explicitly and points to a booked day trip
+or Rodalies instead.
+
+Note on this run: same known issue as every prior run — this environment
+doesn't have the `BIZ_REPOS` local photo source directory that
+`build.py`'s `eat_photo()`/`thumb_pool()` read from, so a full `python3
+build.py` here silently replaces real business photos with hero-image
+fallbacks across every existing city page, not just Barcelona's. `python3
+build.py` was run and confirmed clean (45 articles, one more than before);
+afterward every modified file *except* the new article's own output
+directory (`docs/barcelona/day-trips-from-barcelona/`, which has no photo
+dependency) was reverted with `git checkout --`. `docs/barcelona/index.html`
+(guide count 8→9, new "Go deeper" card using `barcelona-vermuteria-
+oxiterraneo.jpg`, continuing the existing 6-photo rotation already visible
+on the live page) and `docs/sitemap.xml` (new URL, inserted in place) were
+hand-patched to match what a correct build would produce. Every other
+existing page in `docs/` is untouched. Whoever runs `build.py` next from a
+machine with `BIZ_REPOS` present should do a full rebuild to reconcile any
+drift.
+
+PIN NEEDED: pin-barcelona-daytrips.png -> /barcelona/day-trips-from-barcelona/ (Barcelona)
+
 ## 2026-12-07
 Weekly guide: excluding Damascus, every other city (Barcelona, Beirut,
 Berlin, Chiang Mai, Palermo, Vietnam) is tied for fewest published articles
