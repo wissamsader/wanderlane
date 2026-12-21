@@ -1,5 +1,81 @@
 # Changelog
 
+## 2026-12-21
+Weekly guide: excluding Damascus, Beirut, Berlin, Palermo and Vietnam are
+tied for fewest published articles (7 each) now that last week's run
+brought Barcelona to 8. Walking the type ladder (where-to-stay →
+best-things-to-do → itinerary → best-time-to-visit → getting-around →
+on-a-budget → day-trips-from) against each tied city: all four already have
+a–f and are only missing g) day-trips-from-*. Checked each tied city's
+research brief before picking, since g) is the first rung where inventing
+facts becomes the real risk: `research/city-berlin.md` has no day-trip
+content at all (no Potsdam, Sachsenhausen or any excursion destination
+anywhere in the brief), so a day-trips-from-berlin guide would mean
+inventing one from nothing — ruled out this run. Beirut, Palermo and
+Vietnam all do have real day-trip material in their briefs. Continuing the
+network's existing rotation order (barcelona → beirut → berlin → palermo →
+vietnam, visible throughout this file's history), and with Barcelona done
+last week, Beirut is next up among the cities whose research actually
+supports the rung.
+
+Added `content/beirut-auto5.py` (`beirut-auto.py` through `beirut-auto4.py`
+were already taken) — **Day Trips from Beirut: Jeita Grotto, Byblos &
+Harissa** (`/beirut/day-trips-from-beirut/`) — built only from facts in
+`research/city-beirut.md` §B3 item 6 and §B5: the combined Jeita
+Grotto/Byblos/Harissa route, flagged High confidence and GetYourGuide-
+bookable in the brief, with the Jeita Grotto (New7Wonders of Nature
+finalist, two-level cave system), Byblos (Crusader-era harbor town) and
+Harissa (cable car to the Our Lady of Lebanon statue) facts kept as stated.
+The Bekaa Valley wine region is named (Château Ksara, Château Kefraya,
+Massaya, Domaine des Tourelles — all from §B4, flagged Medium confidence)
+but deliberately not recommended as a day trip: §B5's own safety section
+records the UK FCDO advising against all travel to the Beqaa and
+Baalbek-Hermel governorates specifically, distinct from the lighter
+advisory covering Beirut/Mount Lebanon that the Jeita/Byblos/Harissa route
+sits within. Rather than smooth that over, the article names the
+distinction explicitly and points to the dated government advisories
+instead of making its own safety call — consistent with the "no
+independent safety call" framing `where-to-stay-in-beirut` and
+`best-things-to-do-in-beirut` already use. No exact entry prices or hours
+for Jeita Grotto are stated, since the brief doesn't confirm any — left as
+an explicit "check before you go" rather than guessed. Only the `gyg`
+affiliate key already used throughout Beirut's existing content appears —
+no new program is introduced.
+
+Verified with `python3 build.py` — reports 46 articles (one more than the
+45 confirmed before this change), 0 errors.
+
+Note on this run: same known `BIZ_REPOS`-missing issue as every prior run
+(see the 2026-08-09 entry for the full explanation) — this sandbox has no
+`~/CLAUDE-DEEPSEEK/business website github` checkout, so a plain `python3
+build.py` here silently replaces real business/thumbnail photos with
+placeholders or hero-image fallbacks across *every* existing city page
+that uses an `eats` block or the hub's photo strip, not just Beirut's —
+confirmed by running the full rebuild and diffing it against the
+committed `docs/`, which showed unrelated photo-loss changes across
+Barcelona, Berlin, Chiang Mai, Damascus, Palermo and Vietnam pages too.
+Every one of those unrelated changes was reverted with `git checkout --`.
+The new article's own page (`docs/beirut/day-trips-from-beirut/`) has no
+`eats`-block dependency (it uses only `do`/`book` blocks), so it was kept
+as-is from the build. `docs/beirut/index.html` (guide count 8→9, new
+"Go deeper" card) and `docs/sitemap.xml` (new URL, inserted after Beirut's
+other entries) were hand-patched instead, verified token-by-token with
+`git diff --word-diff` to confirm nothing else on either page changed. The
+new card's thumbnail (`beirut-taht-el-shajra.jpg`) reuses a real,
+already-committed Beirut photo not used as a thumbnail by any of the
+hub's other seven cards, rather than guessing at the exact `thumb_pool()`
+rotation index — the 2026-09-28 entry found that hand-traced rotation
+predictions don't reliably match this site's real build machine. `docs/
+index.html` (home page's Beirut guide count, 8→9) was also hand-patched
+for consistency, since this run's homepage diff showed it was correct and
+isolated (unlike Barcelona's pre-existing stale counter, left untouched
+per the 2026-08-24/10-26 precedent of not fixing unrelated drift). Every
+other existing page in `docs/` is untouched. Whoever runs `build.py` next
+from a machine with `BIZ_REPOS` present should do a full rebuild to
+reconcile any drift, including this card's thumbnail.
+
+PIN NEEDED: pin-beirut-daytrips.png -> /beirut/day-trips-from-beirut/ (Beirut)
+
 ## 2026-12-14
 Weekly guide: excluding Damascus, Barcelona, Beirut, Berlin, Palermo and
 Vietnam are tied for fewest published articles (7 each); Chiang Mai is
