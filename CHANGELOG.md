@@ -1,5 +1,51 @@
 # Changelog
 
+## 2026-12-28
+Weekly guide: excluding Damascus, Berlin, Palermo and Vietnam are tied for
+fewest published articles (7 each) now that last week's run brought Beirut
+to 8. All three already have a–f on the type ladder and are only missing
+g) day-trips-from-*. Re-checked `research/city-berlin.md`: still no day-trip
+destination of any kind in the brief (no Potsdam, Sachsenhausen or any
+excursion beyond the city), so day-trips-from-berlin stays ruled out —
+writing it would mean inventing a destination from nothing. Between
+Palermo and Vietnam: Vietnam's research (Marble Mountains, Ba Na Hills, My
+Son Sanctuary, Cam Thanh) is already given full `do`-block treatment in
+both `best-things-to-do-da-nang-hoi-an` and the 4-day itinerary, so a
+dedicated day-trips guide would be near-total duplication of existing
+pages. Palermo's day-trip material (Monreale, Cefalù, Segesta) only has
+light compare-table mentions in its existing guides, plus Segesta has never
+had its own write-up at all — continuing the network's rotation
+(barcelona → beirut → berlin [ruled out] → palermo → vietnam), Palermo is
+next up and genuinely supports a new, non-duplicative page.
+
+Added `content/palermo-auto4.py` (`palermo-auto.py` through `-auto3.py`
+were already taken) — **The Best Day Trips from Palermo: Monreale, Cefalù &
+Segesta** (`/palermo/day-trips-from-palermo/`) — built only from facts in
+`research/city-palermo.md` §B3 items 8 and 10: Monreale Cathedral (12th-century
+Norman, ~6,500 m² Byzantine-style gold mosaics, ~8 km out), Cefalù (~70 km
+east, Norman cathedral with its own Byzantine mosaics, beach, old town rated
+among "Italy's most beautiful villages"), and Segesta (~100 km near Trapani,
+near-perfectly preserved Doric temple and Greek theatre in open
+countryside). No live bus/train fare or schedule was available in the brief
+for Cefalù or Segesta, so the page says so explicitly rather than guessing
+a number, and points to GetYourGuide or a rental car instead. The existing
+Wikivoyage-sourced caution about Palermo's own city driving is repeated
+from `best-things-to-do-in-palermo` rather than re-derived.
+
+Ran `python3 build.py`: 47 articles (up from 46), one more city hub guide
+count. This environment doesn't have the `BIZ_REPOS` local photo source
+directory (same gap noted in the 2026-08-09 entry), so a full rebuild here
+silently drops real business photos across every existing page that uses
+them, replacing them with placeholder cards. To avoid shipping that
+regression, only the new article's own output directory was kept from the
+build; `docs/palermo/index.html` (guide count 8 → 9, plus a new "Go deeper"
+card) and `docs/sitemap.xml` (new URL) were hand-patched to match what a
+correct build would produce. Every other existing page in `docs/` is
+untouched. Whoever runs `build.py` next from a machine with `BIZ_REPOS`
+present should do a full rebuild to reconcile any drift.
+
+PIN NEEDED: pin-palermo-daytrips.png -> /palermo/day-trips-from-palermo/ (Palermo)
+
 ## 2026-12-21
 Weekly guide: excluding Damascus, Beirut, Berlin, Palermo and Vietnam are
 tied for fewest published articles (7 each) now that last week's run
